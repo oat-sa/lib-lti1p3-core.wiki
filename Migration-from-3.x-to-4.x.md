@@ -99,6 +99,7 @@ use OAT\Library\Lti1p3Core\Message\LtiMessageInterface;
 /** @var LtiMessageInterface $message */
 $message->getParameters();                               // returns CollectionInterface (iterable)
 $message->getParameters()->all();                        // returns array of parameters
+$message->getParameters()->count();                      // returns number of parameters
 $message->getParameters()->has('something');             // returns bool
 $message->getParameters()->get('something', 'default');  // returns parameter value or 'default'
 $message->getParameters()->getMandatory('something');    // throws exception when not found
@@ -125,7 +126,12 @@ use OAT\Library\Lti1p3Core\Message\Payload\LtiMessagePayloadInterface;
 /** @var LtiMessagePayloadInterface $payload */
 $payload->getToken()->getClaims();                              // returns CollectionInterface (iterable)
 $payload->getToken()->getClaims()->all();                       // returns array of claims
+$payload->getToken()->getClaims()->count();                     // returns number of claims
 $payload->getToken()->getClaims()->has('something');            // returns bool
 $payload->getToken()->getClaims()->get('something', 'default'); // returns claim value or 'default'
 $payload->getToken()->getClaims()->getMandatory('something');   // throws exception when not found
+$payload->getToken()->getHeaders()->all();                      // returns array of headers
+$payload->getToken()->getHeaders()->count();                    // returns number of headers
+$payload->getToken()->getHeaders()->has('something');           // returns bool
+...
 ```

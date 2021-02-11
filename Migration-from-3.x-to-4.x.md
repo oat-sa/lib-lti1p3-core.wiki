@@ -57,3 +57,5 @@ Now, version 4.x provides now an abstration layer to work with JWT (to reduce br
 - [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
 - [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
 - [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
+
+You can find an usage example in [the library JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).

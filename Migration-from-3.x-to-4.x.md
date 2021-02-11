@@ -14,7 +14,7 @@ But version 4.x introduce some breaking changes on lower layers, used internally
 
 Version 4.x introduced the `KeyInterface` and `KeyChainFactoryINterface`, and allows keys with `RS256/384/512, HS256/384/512, ES256/384/512` security algorithms.
 
-Therefore the `KeyChainFactory` usage changed from:
+Therefore provided keys to the library changed from:
 ```php
 <?php
 
@@ -30,7 +30,6 @@ $keyChain = new KeyChain(
 ```
 
 to:
-
 ```php
 <?php
 

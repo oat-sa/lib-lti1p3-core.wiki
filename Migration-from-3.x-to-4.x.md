@@ -64,20 +64,20 @@ Before version 4.x, the library relied directly on [lcobucci/jwt](https://github
 
 Now, version 4.x provides now an abstration layer to work with JWT (to avoid breaking changes risks on 3rd party library update), built on those new interfaces:
 
-- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/TokenInterface.php): token representation
-- [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
-- [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
-- [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
+- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/TokenInterface.php): token representation
+- [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
+- [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
+- [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
 
 You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
 
-In version 4.x, top level compoments (launch builders, validators, etc) will rely on those interfaces, and use by default implementations already provided by the library, to avoid breaking changes on your code.
+In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
 
 #### LTI messages and payloads handling
 
-Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to LTI messages and payloads.
+Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to, among others, LTI messages and payloads components.
 
-Therefore manipulating messages changed from:
+Therefore manipulating LTI messages changed from:
 ```php
 <?php
 
@@ -104,7 +104,7 @@ $message->getParameters()->get('something', 'default');  // returns parameter va
 $message->getParameters()->getMandatory('something');    // throws exception when not found
 ```
 
-And manipulating payload tokens changed from:
+And manipulating LTI message payload tokens changed from:
 ```php
 <?php
 

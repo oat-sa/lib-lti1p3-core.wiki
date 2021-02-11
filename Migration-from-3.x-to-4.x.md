@@ -12,4 +12,4 @@ But versions 4.x introduce some breaking changes on lower layers, used internall
 
 #### LTI messages handling
 
-aaa
+- introduced the concept of collections

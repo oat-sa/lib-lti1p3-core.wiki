@@ -12,7 +12,7 @@ But version 4.x introduce some breaking changes on lower layers, used internally
 
 #### Security keys handling
 
-Version 4.x introduced the `KeyInterface` and `KeyChainFactoryInterface`, and allows keys with `RS256/384/512, HS256/384/512, ES256/384/512` security algorithms.
+Version 4.x introduced the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) and [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php), and allows keys with `RS256/384/512, HS256/384/512, ES256/384/512` security algorithms.
 
 Therefore providing security keys to the library changed from:
 ```php
@@ -51,11 +51,69 @@ $keyChain = (new KeyChainFactory)->create(
 
 Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
 
-Now, version 4.x provides now an abstration layer to work with JWT (to reduce breaking changes on 3rd party library update):
+Now, version 4.x provides now an abstration layer to work with JWT (to avoid breaking changes risks on 3rd party library update), built on those new interfaces:
 
-- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/TokenInterface.php): tokens representation
+- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/TokenInterface.php): token representation
 - [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
 - [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
 - [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
 
 You can find an usage example of those components in the [library JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
+
+In version 4.x, top level compoments (launch builders, validators, etc) will rely on those interfaces, and use by default implementations already provided by the library.
+
+#### LTI messages and payloads handling
+
+Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to LTI messages and payloads.
+
+Therefore manipulating messages changed from:
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Message\LtiMessageInterface;
+
+/** @var LtiMessageInterface $message */
+$message->getParameters();                       // returns array
+$message->hasParameter('something');             // returns bool
+$message->getParameter('something', 'default');  // returns parameter value or 'default'
+$message->getMandatoryParameter('something');    // throws exception when not found
+```
+
+to:
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Message\LtiMessageInterface;
+
+/** @var LtiMessageInterface $message */
+$message->getParameters();                               // returns CollectionInterface (iterable)
+$message->getParameters()->has('something');             // returns bool
+$message->getParameters()->get('something', 'default');  // returns parameter value or 'default'
+$message->getParameters()->getMandatory('something');    // throws exception when not found
+```
+
+And manipulating paylaods changed from:
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Message\LtiMessageInterface;
+
+/** @var LtiMessageInterface $message */
+$message->getParameters();                       // returns array
+$message->hasParameter('something');             // returns bool
+$message->getParameter('something', 'default');  // returns parameter value or 'default'
+$message->getMandatoryParameter('something');    // throws exception when not found
+```
+
+to:
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Message\LtiMessageInterface;
+
+/** @var LtiMessageInterface $message */
+$message->getParameters();                               // returns CollectionInterface (iterable)
+$message->getParameters()->has('something');             // returns bool
+$message->getParameters()->get('something', 'default');  // returns parameter value or 'default'
+$message->getParameters()->getMandatory('something');    // throws exception when not found
+```

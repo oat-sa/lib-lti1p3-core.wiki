@@ -12,7 +12,7 @@ But version 4.x introduce some breaking changes on lower layers, used internally
 
 #### Security keys handling
 
-Version 4.x introduced the `KeyInterface` and `KeyChainFactoryINterface`, and allows keys with `RS256/384/512, HS256/384/512, ES256/384/512` security algorithms.
+Version 4.x introduced the `KeyInterface` and `KeyChainFactoryInterface`, and allows keys with `RS256/384/512, HS256/384/512, ES256/384/512` security algorithms.
 
 Therefore providing security keys to the library changed from:
 ```php
@@ -49,4 +49,6 @@ $keyChain = (new KeyChainFactory)->create(
 
 #### JWT handling
 
-Before version 4.x, the library relied directly 
+Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
+
+Now, version 4.x provides now an abstration layer to work with JWT (to reduce breaking changes on 3rd party library update)

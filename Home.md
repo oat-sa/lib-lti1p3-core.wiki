@@ -8,5 +8,5 @@
 
 ### Table of contents
 
-- [documentation](https://github.com/oat-sa/lib-lti1p3-core#readme)
-- [migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)
+- [Documentation](https://github.com/oat-sa/lib-lti1p3-core#readme)
+- [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)

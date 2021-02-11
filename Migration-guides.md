@@ -1,4 +1,4 @@
-You can find below migration guides to ease the update process when you update your [oat-sa/lib-lti1p3-core](https://github.com/oat-sa/lib-lti1p3-core) version.
+You can find below migration guides to ease version updates of [oat-sa/lib-lti1p3-core](https://github.com/oat-sa/lib-lti1p3-core) in your code.
 
 ### Guides
 

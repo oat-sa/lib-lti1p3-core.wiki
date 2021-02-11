@@ -14,7 +14,7 @@ But version 4.x introduce some breaking changes on lower layers, as decribed bel
 
 Notes:
 - version 4.x has been created mainly to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying 3rd party libraries versions
-- to ensure lower risks of breaking changes in the future, new abstractions layers has been added around some of them (jwt handling, ids generation)
+- to ensure lower risks of breaking changes in the future, new abstractions layers has been added around some of them (JWT handling & id generation)
 
 ### Breaking changes
 

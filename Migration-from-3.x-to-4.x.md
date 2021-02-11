@@ -130,6 +130,8 @@ $payload->getToken()->getClaims()->count();                     // returns numbe
 $payload->getToken()->getClaims()->has('something');            // returns bool
 $payload->getToken()->getClaims()->get('something', 'default'); // returns claim value or 'default'
 $payload->getToken()->getClaims()->getMandatory('something');   // throws exception when not found
+
+// token headers are also available as collection
 $payload->getToken()->getHeaders()->all();                      // returns array of headers
 $payload->getToken()->getHeaders()->count();                    // returns number of headers
 $payload->getToken()->getHeaders()->has('something');           // returns bool

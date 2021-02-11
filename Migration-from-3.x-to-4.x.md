@@ -1,6 +1,10 @@
 ### Table of contents
 
-- [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x)
+- [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#version-4x-overview)
+- [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
+    - [Security keys handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#security-keys-handling)
+    - [JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#jwt-handling)
+    - [LTI messages and payloads handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-messages-and-payloads-handling)
 
 ### Version 4.x overview
 

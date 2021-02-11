@@ -6,10 +6,7 @@
 [![Coverage Status](https://coveralls.io/repos/github/oat-sa/lib-lti1p3-core/badge.svg?branch=master)](https://coveralls.io/github/oat-sa/lib-lti1p3-core?branch=master)
 [![Packagist Downloads](http://img.shields.io/packagist/dt/oat-sa/lib-lti1p3-core.svg)](https://packagist.org/packages/oat-sa/lib-lti1p3-core)
 
-### Documentation
-
-- [readme](https://github.com/oat-sa/lib-lti1p3-core#readme)
-
 ### Table of contents
 
+- [documentation](https://github.com/oat-sa/lib-lti1p3-core#readme)
 - [migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)

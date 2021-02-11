@@ -2,7 +2,7 @@
 
 This version has been created to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying used vendor libraries versions.
 
-Also, to ensure lower risks of breaking changes in the future due to 3rd party libraries, new abstractions layers has been added around them.
+Also, to ensure lower risks of breaking changes in the future due to 3rd party libraries updates, new abstractions layers has been added around some of them.
 
 ### Breaking changes
 
@@ -10,6 +10,6 @@ Globally, top level classes of the library did not change a lot, ensuring the mi
 
 But versions 4.x introduce some breaking changes on lower layers, used internally in the library.
 
-##### LTI messages
+#### LTI messages handling
 
 aaa

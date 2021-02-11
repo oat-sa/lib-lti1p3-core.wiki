@@ -8,13 +8,13 @@
 
 ### Version 4.x overview
 
+**Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
+
+But version 4.x introduce some breaking changes on lower layers, as decribed below.
+
 Version 4.x has been created mainly to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying 3rd party libraries versions.
 
 To ensure lower risks of breaking changes in the future, new abstractions layers has been added around some of them.
-
-**Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
-
-But version 4.x introduce some breaking changes on lower layers, used internally in the library, as decribed below.
 
 ### Breaking changes
 

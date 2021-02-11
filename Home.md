@@ -1,5 +1,14 @@
 Welcome to the lib-lti1p3-core wiki!
 
+### Status
+
+[![Latest Version](https://img.shields.io/github/tag/oat-sa/lib-lti1p3-core.svg?style=flat&label=release)](https://github.com/oat-sa/lib-lti1p3-core/tags)
+[![License GPL2](http://img.shields.io/badge/licence-GPL%202.0-blue.svg)](http://www.gnu.org/licenses/gpl-2.0.html)
+[![Build Status](https://travis-ci.org/oat-sa/lib-lti1p3-core.svg?branch=master)](https://travis-ci.org/oat-sa/lib-lti1p3-core)
+[![Coverage Status](https://coveralls.io/repos/github/oat-sa/lib-lti1p3-core/badge.svg?branch=master)](https://coveralls.io/github/oat-sa/lib-lti1p3-core?branch=master)
+[![Packagist Downloads](http://img.shields.io/packagist/dt/oat-sa/lib-lti1p3-core.svg)](https://packagist.org/packages/oat-sa/lib-lti1p3-core)
+
+
 ### Table of contents
 
 - [migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)

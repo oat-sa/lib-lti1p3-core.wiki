@@ -1,5 +1,3 @@
-Welcome to the lib-lti1p3-core wiki!
-
 ### Status
 
 [![Latest Version](https://img.shields.io/github/tag/oat-sa/lib-lti1p3-core.svg?style=flat&label=release)](https://github.com/oat-sa/lib-lti1p3-core/tags)

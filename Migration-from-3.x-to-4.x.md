@@ -1,9 +1,9 @@
 ### Table of contents
 
 - [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#version-4x-overview)
+- [New JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [Security keys handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#security-keys-handling)
-    - [JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#jwt-handling)
     - [LTI messages and payloads handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-messages-and-payloads-handling)
 
 ### Version 4.x overview
@@ -15,6 +15,21 @@ But version 4.x introduce some breaking changes on lower layers, as decribed bel
 Notes:
 - version 4.x has been created mainly to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying 3rd party libraries versions
 - to ensure lower risks of breaking changes in the future, new abstractions layers has been added around some of them (JWT handling & id generation)
+
+### New JWT handling
+
+Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
+
+Now, version 4.x provides an abstration layer to work with JWT (to avoid breaking changes risks on 3rd party library update), built on top of those new interfaces:
+
+- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/TokenInterface.php): token representation
+- [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
+- [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
+- [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
+
+You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
+
+In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
 
 ### Breaking changes
 
@@ -57,21 +72,6 @@ $keyChain = (new KeyChainFactory)->create(
      KeyInterface::DEFAULT_ALGORITHM    // [optional] private key algorithm (default: RS256)
 );
 ```
-
-#### JWT handling
-
-Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
-
-Now, version 4.x provides an abstration layer to work with JWT (to avoid breaking changes risks on 3rd party library update), built on top of those new interfaces:
-
-- [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/TokenInterface.php): token representation
-- [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
-- [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Builder/BuilderInterface.php): for building tokens
-- [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Validator/ValidatorInterface.php): for validating tokens
-
-You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
-
-In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
 
 #### LTI messages and payloads handling
 

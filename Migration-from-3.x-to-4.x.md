@@ -51,4 +51,9 @@ $keyChain = (new KeyChainFactory)->create(
 
 Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
 
-Now, version 4.x provides now an abstration layer to work with JWT (to reduce breaking changes on 3rd party library update)
+Now, version 4.x provides now an abstration layer to work with JWT (to reduce breaking changes on 3rd party library update):
+
+- tokens: [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/TokenInterface.php)
+- for parsing tokens: [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Parser/ParserInterface.php)
+- to build tokens: [BuilderInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Builder/BuilderInterface.php)
+- to validate tokens: [ValidatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/feature/php8/src/Security/Jwt/Validator/ValidatorInterface.php)

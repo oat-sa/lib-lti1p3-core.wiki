@@ -1,3 +1,7 @@
+### Table of contents
+
+- [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x)
+
 ### Version 4.x overview
 
 Version 4.x has been created to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying 3rd party libraries versions.

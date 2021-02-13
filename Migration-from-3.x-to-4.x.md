@@ -14,7 +14,7 @@ You can find below the list of new features offered by version 4.x.
 
 ### PHP 8 support
 
-Version 4.x refreshed it's 3rd party libraries dependencies to provide **PHP 8 compatibility**, but also **kept PHP 7.2 as minimal version** to still allow this library usage in legacy systems.
+Version 4.x refreshed it's code and 3rd party libraries dependencies to provide **PHP 8 compatibility**, but also **kept PHP 7.2 as minimal version** to still allow this library usage in legacy systems.
 
 See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
 

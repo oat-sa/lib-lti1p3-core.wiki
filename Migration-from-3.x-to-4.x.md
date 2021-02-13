@@ -40,7 +40,7 @@ Now, version 4.x provides an abstration layer to work with JWT (to avoid breakin
 
 You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
 
-In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code
+In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
 
 # Breaking changes
 

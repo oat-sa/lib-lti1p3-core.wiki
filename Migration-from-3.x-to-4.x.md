@@ -50,9 +50,9 @@ $keyChain = (new KeyChainFactory)->create(
 ```
 
 [Available algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php#L27-L35):
-- `RS256/384/512`
-- `HS256/384/512`
 - `ES256/384/512`
+- `HS256/384/512`
+- `RS256/384/512`
 
 ### New JWT handling
 

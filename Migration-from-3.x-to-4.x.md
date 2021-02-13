@@ -1,4 +1,4 @@
-### Table of contents
+## Table of contents
 
 - [New features](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-features)
     - [PHP 8 support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#php-8-support)
@@ -8,7 +8,7 @@
     - [Security keys handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#security-keys-handling)
     - [LTI messages and payloads handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-messages-and-payloads-handling)
 
-### New features
+## New features
 
 You can find below the list of new features offered by version 4.x.
 
@@ -42,7 +42,7 @@ You can find an usage example of those components in the library [JWT flow integ
 
 In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code
 
-### Breaking changes
+## Breaking changes
 
 **Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
 

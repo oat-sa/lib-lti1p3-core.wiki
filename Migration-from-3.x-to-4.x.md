@@ -22,7 +22,9 @@ See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/co
 
 Before version 4.x, the library was made to set up the security algorithm on application level.
 
-Now with version 4.x, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) allows you to configure the security algorithm (by default RS256) per declared key, and the [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php#L33) allows now configuration on key chain level.
+Now with version 4.x:
+- the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) allows you to configure the security algorithm (by default RS256) per declared key
+- the [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php#L33) allows now configuration on key chain level
 
 For example:
 

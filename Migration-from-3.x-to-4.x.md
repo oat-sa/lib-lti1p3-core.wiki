@@ -14,7 +14,7 @@ You can find below the list of new features offered by version 4.x.
 
 ### PHP 8 support
 
-Version 4.x refreshed it's code and 3rd party libraries dependencies to provide **PHP 8 compatibility**, but also **kept PHP 7.2 as minimal version** to still allow this library usage in legacy systems.
+Version 4.x refreshed it's code and 3rd party library dependencies to provide **PHP 8 compatibility**, but also **kept PHP 7.2 as minimal version** to still allow this library usage in legacy systems.
 
 See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
 
@@ -25,13 +25,13 @@ Version 4.x allows now usage of keys with following [security algorithms](https:
 - `HS256/384/512`
 - `ES256/384/512`
 
-Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
+Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to be able to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
 
 ### New JWT handling
 
 Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
 
-Now, version 4.x provides an abstration layer to work with JWT (to avoid breaking changes risks on 3rd party library update), built on top of those new interfaces:
+Now, version 4.x provides an abstration layer to work with JWT (avoids breaking changes risks), built on top of those new interfaces:
 
 - [TokenInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/TokenInterface.php): token representation
 - [ParserInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Parser/ParserInterface.php): for parsing tokens
@@ -40,7 +40,7 @@ Now, version 4.x provides an abstration layer to work with JWT (to avoid breakin
 
 You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
 
-In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
+In version 4.x, all top level compoments (for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
 
 # Breaking changes
 
@@ -50,7 +50,7 @@ But version 4.x introduce some breaking changes on lower layers, as decribed bel
 
 ### Security keys handling
 
-Providing security keys to the library changed from:
+Providing security keys to the library changed from (in 3.x):
 ```php
 <?php
 
@@ -65,7 +65,7 @@ $keyChain = new KeyChain(
 );
 ```
 
-to:
+to (in 4.x):
 ```php
 <?php
 
@@ -87,7 +87,7 @@ $keyChain = (new KeyChainFactory)->create(
 
 Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to, among others, LTI messages and payloads components.
 
-Therefore manipulating LTI messages changed from:
+Therefore manipulating LTI messages changed from (in 3.x):
 ```php
 <?php
 
@@ -100,7 +100,7 @@ $message->getParameter('something', 'default');  // returns parameter value or '
 $message->getMandatoryParameter('something');    // throws exception when not found
 ```
 
-to:
+to (in 4.x):
 ```php
 <?php
 
@@ -115,7 +115,7 @@ $message->getParameters()->get('something', 'default');  // returns parameter va
 $message->getParameters()->getMandatory('something');    // throws exception when not found
 ```
 
-And manipulating LTI message payload tokens changed from:
+And manipulating LTI message payload tokens changed from (in 3.x):
 ```php
 <?php
 
@@ -127,7 +127,7 @@ $payload->getToken()->hasClaim('something');    // returns bool
 $payload->getToken()->getClaim('something');    // returns claim value or thow exception when not found
 ```
 
-to:
+to (in 4.x):
 ```php
 <?php
 

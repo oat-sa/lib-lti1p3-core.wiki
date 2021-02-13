@@ -73,7 +73,7 @@ In version 4.x, all top level compoments (for messages and services) now rely on
 
 **Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
 
-But version 4.x introduce some breaking changes on lower layers, as decribed below, due to the usage of the new intarnal [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php).
+But version 4.x introduce some breaking changes on lower layers, due to the introduction of the new [ internal collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), as described below.
 
 ### LTI message parameters handling
 

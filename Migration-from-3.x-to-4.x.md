@@ -1,22 +1,33 @@
 ### Table of contents
 
-- [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#version-4x-overview)
-- [New JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
+- [Version 4.x overview](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-features)
+    - [PHP 8 support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#php-8-support)
+    - [New JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
+    - [New ](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [Security keys handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#security-keys-handling)
     - [LTI messages and payloads handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-messages-and-payloads-handling)
 
-### Version 4.x overview
+### New features
 
-**Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
+You can find below the list of new features offered by version 4.x.
 
-But version 4.x introduce some breaking changes on lower layers, as decribed below.
+#### PHP 8 support
 
-Notes:
-- version 4.x has been created mainly to provide support form PHP 7.2 to PHP 8, and also to refresh the underlying 3rd party libraries versions
-- to ensure lower risks of breaking changes in the future, new abstractions layers has been added around some of them (JWT handling & id generation)
+Version 4.x refreshed it's 3rd party libraries dependencies to provide PHP 8 compatibility, but also kept PHP 7.2 as minimal version to still allow this library usage in legacy systems.
 
-### New JWT handling
+See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
+
+#### New algorithms support
+
+Version 4.x allows now usage of keys with following [security algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Signer/SignerFactory.php):
+- `RS256/384/512`
+- `HS256/384/512`
+- `ES256/384/512`
+
+Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to configure the security algorithm per declared key (not on the whole application anymore).
+
+#### New JWT handling
 
 Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
 
@@ -29,18 +40,17 @@ Now, version 4.x provides an abstration layer to work with JWT (to avoid breakin
 
 You can find an usage example of those components in the library [JWT flow integration test](https://github.com/oat-sa/lib-lti1p3-core/blob/master/tests/Integration/Flow/Security/Jwt/JwtIntegrationFlowTest.php).
 
-In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code.
+In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code
 
 ### Breaking changes
 
+**Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
+
+But version 4.x introduce some breaking changes on lower layers, as decribed below.
+
 #### Security keys handling
 
-Version 4.x introduced the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) and [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php), and allows now usage of keys with following security algorithms:
-- `RS256/384/512`
-- `HS256/384/512`
-- `ES256/384/512`
-
-Therefore providing security keys to the library changed from:
+Providing security keys to the library changed from:
 ```php
 <?php
 

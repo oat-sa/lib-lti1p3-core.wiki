@@ -18,14 +18,32 @@ Version 4.x refreshed it's code and 3rd party library dependencies to provide **
 
 See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
 
-### New algorithms support
+### New keys / algorithms support
 
 Version 4.x allows now usage of keys with following [security algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Signer/SignerFactory.php):
 - `RS256/384/512`
 - `HS256/384/512`
 - `ES256/384/512`
 
-Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to be able to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
+To allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to be able to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
+
+Also, the [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php#L33) allows now to pass the algorithm to use, for example:
+
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Security\Key\KeyChainFactory;
+use OAT\Library\Lti1p3Core\Security\Key\KeyInterface;
+
+$keyChain = (new KeyChainFactory)->create(
+    '1',                                // [required] identifier (used for JWT kid header)
+    'mySetName',                        // [required] key set name (for grouping)
+    'file://home/user/.ssh/id_rsa.pub', // [required] public key (file or content)
+    'file://home/user/.ssh/id_rsa',     // [optional] private key (file or content)
+    'test',                             // [optional] private key passphrase (if existing)
+     KeyInterface::ALG_RS256            // [optional] algorithm (default: RS256)
+);
+```
 
 ### New JWT handling
 
@@ -46,48 +64,11 @@ In version 4.x, all top level compoments (for messages and services) now rely on
 
 **Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
 
-But version 4.x introduce some breaking changes on lower layers, as decribed below.
+But version 4.x introduce some breaking changes on lower layers, as decribed below, due to the usage of the new intarnal [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php).
 
-### Security keys handling
+### LTI message parameters handling
 
-Providing security keys to the library changed from (in 3.x):
-```php
-<?php
-
-use OAT\Library\Lti1p3Core\Security\Key\KeyChain;
-
-$keyChain = new KeyChain(
-    '1',                                // [required] identifier (used for JWT kid header)
-    'mySetName',                        // [required] key set name (for grouping)
-    'file://home/user/.ssh/id_rsa.pub', // [required] public key (file or content)
-    'file://home/user/.ssh/id_rsa',     // [optional] private key (file or content)
-    'test'                              // [optional] private key passphrase (if existing)
-);
-```
-
-to (in 4.x):
-```php
-<?php
-
-use OAT\Library\Lti1p3Core\Security\Key\KeyChainFactory;
-use OAT\Library\Lti1p3Core\Security\Key\KeyInterface;
-
-$keyChain = (new KeyChainFactory)->create(
-    '1',                                // [required] identifier (used for JWT kid header)
-    'mySetName',                        // [required] key set name (for grouping)
-    'file://home/user/.ssh/id_rsa.pub', // [required] public key (file or content)
-     KeyInterface::DEFAULT_ALGORITHM,   // [optional] public key algorithm (default: RS256)
-    'file://home/user/.ssh/id_rsa',     // [optional] private key (file or content)
-    'test',                             // [optional] private key passphrase (if existing)
-     KeyInterface::DEFAULT_ALGORITHM    // [optional] private key algorithm (default: RS256)
-);
-```
-
-### LTI messages and payloads handling
-
-Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to LTI [message](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Message/LtiMessageInterface.php#L45) and [payload](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Message/Payload/MessagePayloadInterface.php#L68) components (among others).
-
-Therefore manipulating LTI message parameters changed from (in 3.x):
+Manipulating LTI message parameters changed from (in 3.x):
 ```php
 <?php
 
@@ -115,7 +96,9 @@ $message->getParameters()->get('something', 'default');  // returns parameter va
 $message->getParameters()->getMandatory('something');    // throws exception when not found
 ```
 
-And manipulating LTI message payload tokens changed from (in 3.x):
+### LTI message payload tokens handling
+
+Manipulating LTI message payload tokens changed from (in 3.x):
 ```php
 <?php
 

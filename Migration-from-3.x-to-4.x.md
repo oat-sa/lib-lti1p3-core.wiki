@@ -20,21 +20,23 @@ See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/co
 
 ### New keys / algorithms handling
 
-Before version 4.x, the security algorithm had to be set up on application level. Now with version 4.x, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) allows you to configure the security algorithm (by default RS256) per declared key / keychain. 
+Before version 4.x, the library was made to set up the security algorithm on application level.
 
-Supported algorithms:
-- `RS256/384/512`
-- `HS256/384/512`
-- `ES256/384/512`
+Now with version 4.x, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) allows you to configure the security algorithm (by default RS256) per declared key / and the [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php#L33) allows now configuration on key chain level.
 
-Also, the [KeyChainFactoryInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyChainFactoryInterface.php#L33) allows now to pass the algorithm to use, for example:
+For example:
 
 ```php
 <?php
 
 use OAT\Library\Lti1p3Core\Security\Key\KeyChainFactory;
 use OAT\Library\Lti1p3Core\Security\Key\KeyInterface;
+use OAT\Library\Lti1p3Core\Security\Key\Key;
 
+// Single key with configurable algorithm
+$key = new Key('content', 'secret', KeyInterface::ALG_RS512);
+
+// Key chain with configurable algorithm
 $keyChain = (new KeyChainFactory)->create(
     '1',                                // [required] identifier (used for JWT kid header)
     'mySetName',                        // [required] key set name (for grouping)
@@ -44,6 +46,11 @@ $keyChain = (new KeyChainFactory)->create(
      KeyInterface::ALG_RS256            // [optional] algorithm (default: RS256)
 );
 ```
+
+[Available algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php#L27-L35):
+- `RS256/384/512`
+- `HS256/384/512`
+- `ES256/384/512`
 
 ### New JWT handling
 

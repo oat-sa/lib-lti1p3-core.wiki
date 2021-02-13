@@ -1,4 +1,4 @@
-## Table of contents
+# Table of contents
 
 - [New features](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-features)
     - [PHP 8 support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#php-8-support)
@@ -8,17 +8,17 @@
     - [Security keys handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#security-keys-handling)
     - [LTI messages and payloads handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-messages-and-payloads-handling)
 
-## New features
+# New features
 
 You can find below the list of new features offered by version 4.x.
 
-#### PHP 8 support
+### PHP 8 support
 
 Version 4.x refreshed it's 3rd party libraries dependencies to provide **PHP 8 compatibility**, but also **kept PHP 7.2 as minimal version** to still allow this library usage in legacy systems.
 
 See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
 
-#### New algorithms support
+### New algorithms support
 
 Version 4.x allows now usage of keys with following [security algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Signer/SignerFactory.php):
 - `RS256/384/512`
@@ -27,7 +27,7 @@ Version 4.x allows now usage of keys with following [security algorithms](https:
 
 Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
 
-#### New JWT handling
+### New JWT handling
 
 Before version 4.x, the library relied directly on [lcobucci/jwt](https://github.com/lcobucci/jwt) 3rd party library for JWT handling.
 
@@ -42,13 +42,13 @@ You can find an usage example of those components in the library [JWT flow integ
 
 In version 4.x, top level compoments (LTI launch builders & validators for messages and services) now rely on those interfaces, and use by default implementations provided by the library, to avoid breaking changes in your code
 
-## Breaking changes
+# Breaking changes
 
 **Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 4.x to be straightforward.**
 
 But version 4.x introduce some breaking changes on lower layers, as decribed below.
 
-#### Security keys handling
+### Security keys handling
 
 Providing security keys to the library changed from:
 ```php
@@ -83,7 +83,7 @@ $keyChain = (new KeyChainFactory)->create(
 );
 ```
 
-#### LTI messages and payloads handling
+### LTI messages and payloads handling
 
 Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to, among others, LTI messages and payloads components.
 

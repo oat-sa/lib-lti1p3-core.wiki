@@ -2,7 +2,7 @@
 
 - [New features](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-features)
     - [PHP 8 support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#php-8-support)
-    - [New keys / algorithms support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-keys--algorithms-support)
+    - [New keys / algorithms handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-keys--algorithms-handling)
     - [New JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
@@ -18,7 +18,7 @@ Version 4.x refreshed it's code and 3rd party library dependencies to provide **
 
 See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/composer.json#L7-L20) for details.
 
-### New keys / algorithms support
+### New keys / algorithms handling
 
 Version 4.x allows now usage of keys with following [security algorithms](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwt/Signer/SignerFactory.php):
 - `RS256/384/512`

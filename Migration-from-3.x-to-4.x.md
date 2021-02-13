@@ -25,7 +25,7 @@ Version 4.x allows now usage of keys with following [security algorithms](https:
 - `HS256/384/512`
 - `ES256/384/512`
 
-Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to configure the security algorithm per declared key (not on the whole application anymore).
+Also, to allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore).
 
 #### New JWT handling
 

@@ -87,7 +87,7 @@ $keyChain = (new KeyChainFactory)->create(
 
 Version 4.x introduced the usage of [collections](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Util/Collection/CollectionInterface.php), and applied those to LTI [message](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Message/LtiMessageInterface.php#L45) and [payload](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Message/Payload/MessagePayloadInterface.php#L68) components (among others).
 
-Therefore manipulating LTI messages changed from (in 3.x):
+Therefore manipulating LTI message parameters changed from (in 3.x):
 ```php
 <?php
 

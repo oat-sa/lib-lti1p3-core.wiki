@@ -20,7 +20,9 @@ See [dependencies list](https://github.com/oat-sa/lib-lti1p3-core/blob/master/co
 
 ### New keys / algorithms handling
 
-To allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to be able to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore). Supported algorithms:
+To allow more flexibility, the [KeyInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Key/KeyInterface.php) has been created, to be able to configure the security algorithm (by default RS256) per declared key (not on the whole application anymore). 
+
+Supported algorithms:
 - `RS256/384/512`
 - `HS256/384/512`
 - `ES256/384/512`

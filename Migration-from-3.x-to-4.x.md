@@ -7,6 +7,7 @@
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
     - [LTI message payload tokens handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-payload-tokens-handling)
+    - [Resource properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#resource-properties-handling)
     - [User identity additional properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#user-identity-additional-properties-handling)
 
 # New features
@@ -140,6 +141,33 @@ $payload->getToken()->getHeaders()->count();                    // returns numbe
 $payload->getToken()->getHeaders()->has('something');           // returns bool
 ...
 ```
+### Resource properties handling
+
+Manipulating resource properties changed from (in 3.x):
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Resource\ResourceInterface;
+
+/** @var ResourceInterface $resource */
+$resource->getProperties();                       // returns array of properties
+$resource->hasProperty('something', 'default');   // returns bool
+$resource->getProperty('something', 'default');   // returns property value or 'default'
+```
+
+to (in 4.x):
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\Resource\ResourceInterface;
+
+/** @var ResourceInterface $resource */
+$resource->getProperties();                                // returns CollectionInterface (iterable)
+$resource->getProperties()->all();                         // returns array of properties
+$resource->getProperties()->has('something');              // returns bool
+$resource->getProperties()->get('something', 'default');   // returns property value or 'default'
+$resource->getProperties()->getMandatory('something');     // throws exception when not found
+```
 
 ### User identity additional properties handling
 
@@ -151,7 +179,7 @@ use OAT\Library\Lti1p3Core\User\UserIdentityInterface;
 
 /** @var UserIdentityInterface $user */
 $user->getAdditionalProperties();                       // returns array of properties
-$user->getAdditionalProperty('something', 'default')    // returns property value or 'default'
+$user->getAdditionalProperty('something', 'default');   // returns property value or 'default'
 ```
 
 to (in 4.x):
@@ -163,7 +191,7 @@ use OAT\Library\Lti1p3Core\User\UserIdentityInterface;
 /** @var UserIdentityInterface $user */
 $user->getAdditionalProperties();                                // returns CollectionInterface (iterable)
 $user->getAdditionalProperties()->all();                         // returns array of properties
-$user->getAdditionalProperties()->has('something')               // returns bool
-$user->getAdditionalProperties()->get('something', 'default')    // returns property value or 'default'
-$user->getAdditionalProperties()->getMandatory('something')      // throws exception when not found
+$user->getAdditionalProperties()->has('something');              // returns bool
+$user->getAdditionalProperties()->get('something', 'default');   // returns property value or 'default'
+$user->getAdditionalProperties()->getMandatory('something');     // throws exception when not found
 ```

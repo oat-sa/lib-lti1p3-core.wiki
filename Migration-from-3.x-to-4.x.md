@@ -7,6 +7,7 @@
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
     - [LTI message payload tokens handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-payload-tokens-handling)
+    - [User identity additional properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#user-identity-additional-properties-handling)
 
 # New features
 
@@ -138,4 +139,31 @@ $payload->getToken()->getHeaders()->all();                      // returns array
 $payload->getToken()->getHeaders()->count();                    // returns number of headers
 $payload->getToken()->getHeaders()->has('something');           // returns bool
 ...
+```
+
+### User identity additional properties handling
+
+Manipulating user identity additional properties changed from (in 3.x):
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\User\UserIdentityInterface;
+
+/** @var UserIdentityInterface $user */
+$user->getAdditionalProperties();                       // returns array of properties
+$user->getAdditionalProperty('something', 'default')    // returns property value or 'default'
+```
+
+to (in 4.x):
+```php
+<?php
+
+use OAT\Library\Lti1p3Core\User\UserIdentityInterface;
+
+/** @var UserIdentityInterface $user */
+$user->getAdditionalProperties();                                // returns CollectionInterface (iterable)
+$user->getAdditionalProperties()->all();                         // returns array of properties
+$user->getAdditionalProperties()->has('something')               // returns bool
+$user->getAdditionalProperties()->get('something', 'default')    // returns property value or 'default'
+$user->getAdditionalProperties()->getMandatory('something')      // throws exception when not found
 ```

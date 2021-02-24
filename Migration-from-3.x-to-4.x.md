@@ -150,9 +150,9 @@ Manipulating resource properties changed from (in 3.x):
 use OAT\Library\Lti1p3Core\Resource\ResourceInterface;
 
 /** @var ResourceInterface $resource */
-$resource->getProperties();                       // returns array of properties
-$resource->hasProperty('something', 'default');   // returns bool
-$resource->getProperty('something', 'default');   // returns property value or 'default'
+$resource->getProperties();                      // returns array of properties
+$resource->hasProperty('something');             // returns bool
+$resource->getProperty('something', 'default');  // returns property value or 'default'
 ```
 
 to (in 4.x):

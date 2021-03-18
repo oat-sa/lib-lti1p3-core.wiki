@@ -3,3 +3,4 @@ You can find below migration guides to ease version updates of [oat-sa/lib-lti1p
 ### Guides
 
 - [Migration from 3.x to 4.x](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x)
+- [Migration from 4.x to 5.x](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x)

@@ -4,10 +4,9 @@
     - [New LTI service server abstraction layer](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#new-lti-service-server-abstraction-layer)
     - [Psalm support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#psalm-support)
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#breaking-changes)
-    - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
-    - [LTI message payload tokens handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-payload-tokens-handling)
-    - [Resource properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#resource-properties-handling)
-    - [User identity additional properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#user-identity-additional-properties-handling)
+    - [Methods signatures changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#methods-signatures-changes)
+    - [Classes namespaces changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#classes-namespaces-changes)
+    - [Classes names changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#classes-names-changes)
 
 # New features
 
@@ -96,7 +95,9 @@ But version 5.x introduce some methods signatures changes, as well as classes na
 
 ### Methods signatures changes
 
-The [UserAuthenticatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/User/UserAuthenticatorInterface.php) now allows to work with the launch registration:
+Globally, nullable contructor parameters have been fixed with `?` usage, for example: `__construct(?string $parameter = null){}`.
+
+Also, the [UserAuthenticatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/User/UserAuthenticatorInterface.php) now allows to work with the launch registration:
 ```php
 
 use OAT\Library\Lti1p3Core\Registration\RegistrationInterface;
@@ -115,16 +116,16 @@ Note: the [OidcAuthenticator](https://github.com/oat-sa/lib-lti1p3-core/blob/mas
 
 ### Classes namespaces changes
 
-- moved Service\Server namespace into Security\OAuth2
-- moved UserAuthenticationResultInterface in Result sub namespace
-- moved UserAuthenticationResult in Result sub namespace
+- moved Service\Server namespace into [Security\OAuth2](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/OAuth2)
+- moved UserAuthenticationResultInterface in [Result sub namespace](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/User/Result)
+- moved UserAuthenticationResult in [Result sub namespace](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/User/Result)
 
 ### Classes names changes
 
-- renamed JwksServer into JwksRequestHandler
-- renamed OidcInitiationServer into OidcInitiationRequestHandler
-- renamed OidcAuthenticationServer into OidcAuthenticationRequestHandler
-- renamed AccessTokenRequestValidator into RequestAccessTokenValidator
-- renamed AccessTokenRequestValidatorResult into RequestAccessTokenValidatorResult
-- renamed ServiceClientInterface into LtiServiceClientInterface
-- renamed ServiceClient into LtiServiceClient
+- renamed JwksServer into [JwksRequestHandler](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Jwks/Server/JwksRequestHandler.php)
+- renamed OidcInitiationServer into [OidcInitiationRequestHandler](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Oidc/Server/OidcInitiationRequestHandler.php)
+- renamed OidcAuthenticationServer into [OidcAuthenticationRequestHandler](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Oidc/Server/OidcAuthenticationRequestHandler.php)
+- renamed AccessTokenRequestValidator into [RequestAccessTokenValidator](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/OAuth2/Validator/RequestAccessTokenValidator.php)
+- renamed AccessTokenRequestValidatorResult into [RequestAccessTokenValidatorResult](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/OAuth2/Validator/Result/RequestAccessTokenValidationResult.php)
+- renamed ServiceClientInterface into [LtiServiceClientInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Client/LtiServiceClientInterface.php)
+- renamed ServiceClient into [LtiServiceClient](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Client/LtiServiceClient.php)

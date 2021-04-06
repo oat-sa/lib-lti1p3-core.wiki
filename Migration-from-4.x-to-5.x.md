@@ -53,8 +53,10 @@ $handler = new class() implements LtiServiceServerRequestHandlerInterface
         return ['some-scope'];
     }
 
-    public function handleServiceRequest(RegistrationInterface $registration, ServerRequestInterface $request): ResponseInterface
-    {
+    public function handleServiceRequest(
+        RegistrationInterface $registration,
+        ServerRequestInterface $request
+    ): ResponseInterface {
         // handler logic
     }
 };

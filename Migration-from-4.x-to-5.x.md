@@ -1,9 +1,7 @@
 # Table of contents
 
 - [New features](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#new-features)
-    - [PHP 8 support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#php-8-support)
-    - [New keys / algorithms handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-keys--algorithms-handling)
-    - [New JWT handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#new-jwt-handling)
+    - [New LTI service server abstraction layer](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#new-lti-service-server-abstraction-layer)
 - [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
     - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
     - [LTI message payload tokens handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-payload-tokens-handling)
@@ -38,22 +36,22 @@ $handler = new class($func, $contentType, $methods, $scopes) implements LtiServi
 
     public function getAllowedContentType(): ?string
     {
-        return ...;
+        return 'some-content-type';
     }
 
     public function getAllowedMethods(): array
     {
-        return ['...]
+        return ['GET']
     }
 
     public function getAllowedScopes(): array
     {
-        return [...];
+        return ['some-scope'];
     }
 
     public function handleServiceRequest(RegistrationInterface $registration, ServerRequestInterface $request): ResponseInterface
     {
-        // ....
+        // handler logic
     }
 };
 ``` 
@@ -82,3 +80,9 @@ $server = new LtiServiceServer($validator, $handler);
 // Generates an authenticated service response
 $response = $server->handle($request);
 ```
+
+Note: this abstraction layer is used in core based libraries (NRPS, basic outcome, etc), you can find there usage examples if needed.
+
+### Psalm support
+
+Version 5.x provides now [Psalm support](https://shepherd.dev/github/oat-sa/lib-lti1p3-core).

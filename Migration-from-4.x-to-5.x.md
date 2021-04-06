@@ -124,7 +124,7 @@ interface UserAuthenticatorInterface
 
 ### Classes namespaces changes
 
-- moved Service\Server namespace into [Security\OAuth2](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/OAuth2)
+- moved Service\Server namespace content into [Security\OAuth2](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/OAuth2)
 - moved UserAuthenticationResultInterface in [Result sub namespace](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/User/Result)
 - moved UserAuthenticationResult in [Result sub namespace](https://github.com/oat-sa/lib-lti1p3-core/tree/master/src/Security/User/Result)
 

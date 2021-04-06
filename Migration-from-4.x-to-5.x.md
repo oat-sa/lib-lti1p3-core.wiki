@@ -2,7 +2,8 @@
 
 - [New features](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#new-features)
     - [New LTI service server abstraction layer](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#new-lti-service-server-abstraction-layer)
-- [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#breaking-changes)
+    - [Psalm support](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#psalm-support)
+- [Breaking changes](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-4.x-to-5.x#breaking-changes)
     - [LTI message parameters handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-parameters-handling)
     - [LTI message payload tokens handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#lti-message-payload-tokens-handling)
     - [Resource properties handling](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-from-3.x-to-4.x#resource-properties-handling)
@@ -86,3 +87,44 @@ Note: this abstraction layer is used in core based libraries (NRPS, basic outcom
 ### Psalm support
 
 Version 5.x provides now [Psalm support](https://shepherd.dev/github/oat-sa/lib-lti1p3-core).
+
+# Breaking changes
+
+**Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 5.x to be straightforward.**
+
+But version 5.x introduce some methods signatures changes, as well as classes name and namespaces fixes, listed below.
+
+### Methods signatures changes
+
+The [UserAuthenticatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/User/UserAuthenticatorInterface.php) now allows to work with the launch registration:
+```php
+
+use OAT\Library\Lti1p3Core\Registration\RegistrationInterface;
+use OAT\Library\Lti1p3Core\Security\User\Result\UserAuthenticationResultInterface;
+
+interface UserAuthenticatorInterface
+{
+    public function authenticate(
+        RegistrationInterface $registration,
+        string $loginHint
+    ): UserAuthenticationResultInterface;
+}
+```
+
+Note: the [OidcAuthenticator](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Oidc/OidcAuthenticator.php) has been updated to provide the registration to your `UserAuthenticatorInterface` implementation.
+
+### Classes namespaces changes
+
+- moved Service\Server namespace into Security\OAuth2
+- moved UserAuthenticationResultInterface in Result sub namespace
+- moved UserAuthenticationResult in Result sub namespace
+
+### Classes names changes
+
+- renamed JwksServer into JwksRequestHandler
+- renamed OidcInitiationServer into OidcInitiationRequestHandler
+- renamed OidcAuthenticationServer into OidcAuthenticationRequestHandler
+- renamed AccessTokenRequestValidator into RequestAccessTokenValidator
+- renamed AccessTokenRequestValidatorResult into RequestAccessTokenValidatorResult
+- renamed ServiceClientInterface into LtiServiceClientInterface
+- renamed ServiceClient into LtiServiceClient

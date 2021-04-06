@@ -91,7 +91,7 @@ Version 5.x provides now [Psalm support](https://shepherd.dev/github/oat-sa/lib-
 
 **Globally, top level classes of the library and their usage did not change, ensuring the migration to the version 5.x to be straightforward.**
 
-But version 5.x introduce some methods signatures changes, as well as classes name and namespaces fixes, listed below.
+But version 5.x introduce some methods signatures changes, as well as classes names and namespaces fixes, listed below.
 
 ### Methods signatures changes
 

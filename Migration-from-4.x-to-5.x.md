@@ -96,6 +96,7 @@ But version 5.x introduce some methods signatures changes, as well as classes na
 ### Methods signatures changes
 
 Globally, nullable contructor / methods parameters have been fixed with `?` usage.
+
 For example: `__construct(?string $parameter = null){}`.
 
 Also, the [UserAuthenticatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/User/UserAuthenticatorInterface.php) now allows to work with the launch registration:

@@ -95,7 +95,7 @@ But version 5.x introduce some methods signatures changes, as well as classes na
 
 ### Methods signatures changes
 
-If you override core compoments, opverall nullable contructor / methods parameters have been fixed with `?` usage.
+If you override core components, opverall nullable contructor / methods parameters have been fixed with `?` usage.
 
 For example: `__construct(?string $parameter = null){}`.
 

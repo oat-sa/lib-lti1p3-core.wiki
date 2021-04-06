@@ -20,6 +20,7 @@ Version 5.x provides now a [LtiServiceServer](https://github.com/oat-sa/lib-lti1
     - automates service access token and scopes validation
     - automates service request method validation
     - automates service request content type validation
+    - automates service logging
 
 To use it, first create your [LtiServiceServerRequestHandlerInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/Handler/LtiServiceServerRequestHandlerInterface.php) implementation:
 ```php

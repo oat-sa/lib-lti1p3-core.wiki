@@ -81,7 +81,7 @@ $server = new LtiServiceServer($validator, $handler);
 $response = $server->handle($request);
 ```
 
-Note: this abstraction layer is used in core based libraries (NRPS, basic outcome, etc), you can find there usage examples if needed.
+**Note**: this abstraction layer is used in core based libraries (NRPS, basic outcome, etc), you can find there usage examples if needed.
 
 ### Psalm support
 
@@ -95,7 +95,9 @@ But version 5.x introduce some methods signatures changes, as well as classes na
 
 ### Methods signatures changes
 
-Globally, nullable contructor parameters have been fixed with `?` usage, for example: `__construct(?string $parameter = null){}`.
+Globally, nullable contructor parameters have been fixed with `?` usage.
+
+For example: `__construct(?string $parameter = null){}`.
 
 Also, the [UserAuthenticatorInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/User/UserAuthenticatorInterface.php) now allows to work with the launch registration:
 ```php
@@ -112,7 +114,7 @@ interface UserAuthenticatorInterface
 }
 ```
 
-Note: the [OidcAuthenticator](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Oidc/OidcAuthenticator.php) has been updated to provide the registration to your `UserAuthenticatorInterface` implementation.
+**Note**: the [OidcAuthenticator](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Security/Oidc/OidcAuthenticator.php) has been updated to provide the registration to your `UserAuthenticatorInterface` implementation.
 
 ### Classes namespaces changes
 

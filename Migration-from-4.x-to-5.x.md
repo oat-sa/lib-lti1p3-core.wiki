@@ -95,7 +95,7 @@ But version 5.x introduce some methods signatures changes, as well as classes na
 
 ### Methods signatures changes
 
-Globally, nullable contructor / methods parameters have been fixed with `?` usage.
+Overall nullable contructor / methods parameters have been fixed with `?` usage.
 
 For example: `__construct(?string $parameter = null){}`.
 

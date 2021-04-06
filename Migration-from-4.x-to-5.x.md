@@ -26,7 +26,10 @@ To use it, first create your [LtiServiceServerRequestHandlerInterface](https://g
 ```php
 <?php
 
+use OAT\Library\Lti1p3Core\Registration\RegistrationInterface;
 use OAT\Library\Lti1p3Core\Service\Server\Handler\LtiServiceServerRequestHandlerInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Message\ResponseInterface;
 
 $handler = new class() implements LtiServiceServerRequestHandlerInterface
 {

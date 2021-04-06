@@ -18,9 +18,9 @@ You can find below the list of new features offered by version 5.x.
 Version 5.x provides now a [LtiServiceServer](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/LtiServiceServer.php) component:
 - implements [PSR-15 RequestHandlerInterface](https://www.php-fig.org/psr/psr-15/#21-psrhttpserverrequesthandlerinterface)
 - decorates any [LtiServiceServerRequestHandlerInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/Handler/LtiServiceServerRequestHandlerInterface.php) implementation
-- automates service access token and scopes validation
-- automates service request method validation
-- automates service request content type validation
+    - automates service access token and scopes validation
+    - automates service request method validation
+    - automates service request content type validation
 
 To use it, first create your [LtiServiceServerRequestHandlerInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/Handler/LtiServiceServerRequestHandlerInterface.php) implementation:
 ```php
@@ -28,7 +28,7 @@ To use it, first create your [LtiServiceServerRequestHandlerInterface](https://g
 
 use OAT\Library\Lti1p3Core\Service\Server\Handler\LtiServiceServerRequestHandlerInterface;
 
-$handler = new class($func, $contentType, $methods, $scopes) implements LtiServiceServerRequestHandlerInterface
+$handler = new class() implements LtiServiceServerRequestHandlerInterface
 {
     public function getServiceName(): string
     {

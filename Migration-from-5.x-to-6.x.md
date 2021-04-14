@@ -34,7 +34,7 @@ use OAT\Library\Lti1p3Core\Security\OAuth2\Validator\Result\RequestAccessTokenVa
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-interface UserAuthenticatorInterface
+interface LtiServiceServerRequestHandlerInterface
 {
     ...
 

@@ -27,7 +27,7 @@ But version 6.x introduce some methods signatures changes, as well as classes na
 
 ### Methods signatures changes
 
-- The [LtiServiceServerRequestHandlerInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/Handler/LtiServiceServerRequestHandlerInterface.php) method `handleServiceRequest()` has been replaced with `handleValidatedServiceRequest()` that now allows to work with the launch validation result:
+- The [LtiServiceServerRequestHandlerInterface](https://github.com/oat-sa/lib-lti1p3-core/blob/master/src/Service/Server/Handler/LtiServiceServerRequestHandlerInterface.php) method `handleServiceRequest()` has been replaced with `handleValidatedServiceRequest()` that now allows to work with the launch validation result (gives access to registration, token, and scopes):
 ```php
 
 use OAT\Library\Lti1p3Core\Security\OAuth2\Validator\Result\RequestAccessTokenValidationResultInterface;

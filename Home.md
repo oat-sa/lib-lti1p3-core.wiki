@@ -10,5 +10,5 @@
 
 ### Table of contents
 
-- [Documentation](https://github.com/oat-sa/lib-lti1p3-core#readme)
+- [Documentation](https://github.com/oat-sa/lib-lti1p3-core#documentation)
 - [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)

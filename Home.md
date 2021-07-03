@@ -8,7 +8,10 @@
 [![Packagist Downloads](http://img.shields.io/packagist/dt/oat-sa/lib-lti1p3-core.svg)](https://packagist.org/packages/oat-sa/lib-lti1p3-core)
 [![IMS Certified](https://img.shields.io/badge/IMS-certified-brightgreen)](https://site.imsglobal.org/certifications/open-assessment-technologies-sa/tao-lti-13-devkit)
 
-### Table of contents
+### TAO LTI 1.3 PHP framework 
 
-- [TAO LTI 1.3 PHP framework](https://oat-sa.github.io/doc-lti1p3)
-- [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)
+This library is part of the [TAO LTI 1.3 PHP framework](https://oat-sa.github.io/doc-lti1p3).
+
+### Migration guides
+
+You can find [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides) to ease your versions upgrades.

@@ -14,4 +14,4 @@ This library is part of the [TAO LTI 1.3 PHP framework](https://oat-sa.github.io
 
 ### Migration guides
 
-You can find [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides) to ease your versions upgrades.
+You can find [migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides) to ease your versions upgrades for this library.

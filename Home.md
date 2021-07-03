@@ -10,5 +10,5 @@
 
 ### Table of contents
 
-- [TAO LTI 1.3 PHP framework documentation](https://oat-sa.github.io/doc-lti1p3)
+- [TAO LTI 1.3 PHP framework](https://oat-sa.github.io/doc-lti1p3)
 - [Migration guides](https://github.com/oat-sa/lib-lti1p3-core/wiki/Migration-guides)
